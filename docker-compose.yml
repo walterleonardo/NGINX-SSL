@@ -1,0 +1,19 @@
+services:
+  nginx:
+    image: nginx:trixie-perl
+#lscr.io/linuxserver/nginx:latest
+    container_name: nginx
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - NGINX_AUTORELOAD= #optional
+      - NGINX_AUTORELOAD_WATCHLIST= #optional
+    volumes:
+      - ./config:/etc/nginx/conf.d/
+      - ./ssl:/etc/nginx/ssl
+      - ./html:/etc/nginx/html
+    ports:
+      - 80:80
+      - 443:443
+    restart: unless-stopped
